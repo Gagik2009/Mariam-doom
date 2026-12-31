@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мариам, есть вопрос</title>
+<meta name="claude:search" content="Розово-белое приглашение на свидание для Мариам с конвертом-заставкой и летающими эмодзи. Кнопка «Нет» убегает, дальше угадайка про фильм и нарисованные билеты в кино.">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#ffd1e3}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 15% 10%,#fff 0 12%,transparent 45%),radial-gradient(circle at 90% 85%,#fff 0 8%,transparent 40%),linear-gradient(160deg,#ffe8f1,#ffb3d1);color:#8a1c4c;font:500 1rem/1.5 Comfortaa,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+section{display:none;min-height:100%;flex-direction:column;justify-content:center;align-items:center;gap:.4rem;padding:1rem;box-sizing:border-box;position:relative;z-index:1}
+section.on{display:flex;animation:in .6s}
+h1{font-size:1.6rem;margin:.3rem;max-width:22rem}
+.big{font-size:6rem;line-height:1.2;animation:beat 1.4s infinite}
+button{font:700 1.05rem Comfortaa,system-ui,sans-serif;border:2px solid #ec3f7f;border-radius:99px;padding:.8em 1.7em;background:#fff;color:#c01f61;cursor:pointer;box-shadow:0 6px 16px #ec3f7f44}
+.y{background:linear-gradient(135deg,#ff6fa5,#e62e72);color:#fff}
+.row{display:flex;gap:1rem;align-items:center;justify-content:center;min-height:5rem}
+#no{transition:left .25s,top .25s,transform .25s;white-space:nowrap;z-index:5}
+.col{display:grid;gap:.7rem;width:min(100%,22rem)}
+.t{width:min(100%,21rem);background:#fff;border-radius:22px;box-shadow:0 14px 30px #c01f6144;overflow:hidden;margin:.4rem}
+.t header{background:linear-gradient(135deg,#ff5c99,#d81b60);color:#fff;padding:.9rem;font-weight:700}
+.t div{padding:.8rem}
+.t footer{border-top:3px dashed #ffb3d1;padding:.7rem;display:flex;justify-content:space-around;font-weight:700}
+.t b{display:block;font-size:2rem}
+.f{position:fixed;bottom:-2rem;animation:up linear infinite;pointer-events:none}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+@keyframes beat{50%{transform:scale(1.13)}}
+@keyframes in{from{opacity:0;transform:scale(.85)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.f{display:none}}
+</style>
+</head>
+<body>
+<section class="on" id="s">
+<div class="big">💌</div>
+<h1>Мариам, тебе письмо 🎀</h1>
+<button class="y" data-go="a">Открыть 💕</button>
+</section>
+<section id="a">
+<div class="big" id="face">🥰</div>
+<h1>Пойдёшь со мной на свидание? 🌹</h1>
+<p id="m">У меня для тебя сюрприз 🎁✨</p>
+<div class="row"><button class="y" data-go="b">Да 💖</button><button id="no">Нет 🙈</button></div>
+</section>
+<section id="b">
+<div class="big">🍿</div>
+<h1>Ураа! 🎉 Угадай, что мы идём смотреть 🎬</h1>
+<div class="col">
+<button>💐 Романтическую комедию</button>
+<button>🐱 Мультик про котиков</button>
+<button data-go="c">🦸 «Мстители: Судный день»</button>
+<button>👻 Фильм ужасов</button>
+</div>
+<p id="g" aria-live="polite">Выбирай 👆</p>
+</section>
+<section id="c">
+<h1>Угадала! 🥳 Вот наши билеты 🎟️</h1>
+<div id="tk"></div>
+<p>Жду тебя, моя Мариам 💞</p>
+</section>
+<script>
+const $=i=>document.getElementById(i),R=Math.random;
+for(let i=0;i<24;i++){const e=document.createElement('span');e.className='f';e.textContent=['💗','💕','🌸','✨','🎀','💘'][i%6];e.style.cssText=`left:${R()*95}%;font-size:${1+R()*1.4}rem;animation-duration:${6+R()*8}s;animation-delay:-${R()*14}s`;document.body.appendChild(e)}
+$('tk').innerHTML=[4,5].map(p=>`<article class="t"><header>🎬 Кино Москва</header><div><strong>Мстители: Судный день 🦸</strong><br>📅 7 января 2027, 12:30<br>💙 Синий зал, партер<br>Возрастное ограничение: 15+</div><footer><span>Ряд<b>10</b></span><span>Место<b>${p}</b></span></footer></article>`).join('');
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.go));$('no').style.display=b.dataset.go==='a'?'':'none';scrollTo(0,0)});
+const T=["Ой, кнопка убежала 🏃‍♀️💨","Точно нет? 🥺","Рядом со мной место только для тебя 💺💕","Без тебя это просто фильм, а с тобой свидание 🌷","Моё сердце уже выбрало тебя 💘","Остался только один ответ 😌💖"],F=['😳','🥺','😢','🥹','💔','😍'];
+let n=0;
+const run=e=>{e.preventDefault();const b=$('no'),w=b.offsetWidth,h=b.offsetHeight;
+if(b.parentNode!==document.body)document.body.appendChild(b);
+b.style.position='fixed';b.style.left=16+R()*Math.max(0,innerWidth-w-32)+'px';b.style.top=60+R()*Math.max(0,innerHeight-h-120)+'px';
+$('m').textContent=T[n];$('face').textContent=F[n];n++;b.style.transform=`scale(${1-n*.1})`;if(n>=T.length)b.remove()};
+$('no').addEventListener('pointerdown',run);
+$('no').onpointerenter=e=>{if(e.pointerType==='mouse')run(e)};
+$('no').onclick=e=>{if(!e.detail)run(e)};
+document.querySelectorAll('.col button:not([data-go])').forEach(b=>b.onclick=()=>$('g').textContent="Мимо 🙊 Подсказка: там супергерои 🦸‍♂️");
+</script>
+</body>
+</html>
